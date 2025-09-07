@@ -1,0 +1,25 @@
+[gd_scene load_steps=17 format=3 uid="uid://81mlgs68rawr"]
+
+[ext_resource type="Script" uid="uid://du2fsbj8h7wcq" path="res://scenes/AudioPlayer.cs" id="1_1qhh7"]
+[ext_resource type="AudioStream" uid="uid://ruhv0lsxsupp" path="res://art/musicas/Babyonemoretime.ogg" id="2_m7vm7"]
+[ext_resource type="AudioStream" uid="uid://bql8m3ftf35b8" path="res://art/musicas/BillieJean.ogg" id="3_8et3v"]
+[ext_resource type="AudioStream" uid="uid://bi1dnny2d76ie" path="res://art/musicas/DancandoLambada.ogg" id="3_mt4ah"]
+[ext_resource type="AudioStream" uid="uid://cnptvaa5ku15e" path="res://art/musicas/DontStopTillYouGetEnough.ogg" id="4_8et3v"]
+[ext_resource type="AudioStream" uid="uid://iqft42lsykb2" path="res://art/musicas/EyeOfTheTiger.ogg" id="5_lpsqn"]
+[ext_resource type="AudioStream" uid="uid://dw0mp5saqtjfe" path="res://art/musicas/HittheroadJack.ogg" id="6_ddj1p"]
+[ext_resource type="AudioStream" uid="uid://b0w5p8wmnedaf" path="res://art/musicas/LAMBADA.ogg" id="7_jjlgm"]
+[ext_resource type="AudioStream" uid="uid://8pdyx5w5ksd6" path="res://art/musicas/LikeAPrayer.ogg" id="8_kbhea"]
+[ext_resource type="AudioStream" uid="uid://4wsih0s2xx1g" path="res://art/musicas/MaterialGirl.ogg" id="9_p65hj"]
+[ext_resource type="AudioStream" uid="uid://cth7dik6xtsgv" path="res://art/musicas/MoneyForNothing.ogg" id="10_d67ob"]
+[ext_resource type="AudioStream" uid="uid://cv8ptyrsis51k" path="res://art/musicas/OfftheWall.ogg" id="11_046st"]
+[ext_resource type="AudioStream" uid="uid://cus26myii5esl" path="res://art/musicas/SultansOfSwing.ogg" id="12_w38la"]
+[ext_resource type="AudioStream" uid="uid://bvj0uig35hxlb" path="res://art/musicas/WalkofLife.ogg" id="13_p8wwp"]
+[ext_resource type="AudioStream" uid="uid://bjgcubckerkwc" path="res://art/musicas/YourLatestTrick.ogg" id="14_7r3y4"]
+[ext_resource type="AudioStream" uid="uid://cdhce8wnkf5jf" path="res://art/musicas/Thunderstruck.ogg" id="14_lpsqn"]
+
+[node name="MusicPlayer" type="AudioStreamPlayer3D"]
+attenuation_model = 3
+script = ExtResource("1_1qhh7")
+Musicas = Array[AudioStream]([ExtResource("2_m7vm7"), ExtResource("3_8et3v"), ExtResource("3_mt4ah"), ExtResource("4_8et3v"), ExtResource("5_lpsqn"), ExtResource("6_ddj1p"), ExtResource("7_jjlgm"), ExtResource("8_kbhea"), ExtResource("9_p65hj"), ExtResource("10_d67ob"), ExtResource("11_046st"), ExtResource("12_w38la"), ExtResource("14_lpsqn"), ExtResource("13_p8wwp"), ExtResource("14_7r3y4")])
+
+[connection signal="finished" from="." to="." method="OnMusicFinished"]

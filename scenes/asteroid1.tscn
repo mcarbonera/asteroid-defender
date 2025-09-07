@@ -1,0 +1,87 @@
+[gd_scene load_steps=12 format=3 uid="uid://ei0m06wrsjov"]
+
+[ext_resource type="Script" uid="uid://oxjs7hfvb1ed" path="res://scenes/Asteroid.cs" id="1_1jl1b"]
+[ext_resource type="PackedScene" uid="uid://cctgqtukx5maq" path="res://art/asteroid_1.glb" id="1_3f0vp"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_1jl1b"]
+friction = 0.0
+bounce = 0.9
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_3f0vp"]
+height = 0.564
+radius = 0.686523
+
+[sub_resource type="Curve" id="Curve_1jl1b"]
+_limits = [0.0, 1.0, 0.0, 2.0]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(2, 0.47191), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_1jl1b"]
+curve = SubResource("Curve_1jl1b")
+
+[sub_resource type="Curve" id="Curve_dg36a"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.251256, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_dg36a"]
+curve = SubResource("Curve_dg36a")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_nek4m"]
+lifetime_randomness = 1.0
+emission_shape = 1
+emission_sphere_radius = 0.5
+angle_min = 1.07288e-05
+angle_max = 1.07288e-05
+spread = 180.0
+initial_velocity_min = 3.0
+initial_velocity_max = 6.0
+gravity = Vector3(0, 0, 0)
+scale_min = 0.5
+scale_max = 1.5
+scale_curve = SubResource("CurveTexture_dg36a")
+color = Color(0.281187, 0.281187, 0.281187, 1)
+emission_curve = SubResource("CurveTexture_1jl1b")
+sub_emitter_keep_velocity = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_nek4m"]
+transparency = 1
+vertex_color_use_as_albedo = true
+
+[sub_resource type="SphereMesh" id="SphereMesh_g8sds"]
+material = SubResource("StandardMaterial3D_nek4m")
+radius = 0.3
+height = 0.6
+radial_segments = 8
+rings = 4
+
+[node name="Asteroid1" type="RigidBody3D" groups=["asteroid"]]
+collision_layer = 2
+collision_mask = 14
+physics_material_override = SubResource("PhysicsMaterial_1jl1b")
+linear_damp_mode = 1
+angular_damp_mode = 1
+script = ExtResource("1_1jl1b")
+
+[node name="ModelNode3D" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.011, -0.031, -0.024)
+
+[node name="asteroid_1" parent="ModelNode3D" instance=ExtResource("1_3f0vp")]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, -0.118, -0.078, 0.166)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(0.67225, 0.514987, 0.531853, -0.72532, 0.602059, 0.33382, -0.148294, -0.610174, 0.778265, 0.0113361, -0.0310714, -0.0243701)
+shape = SubResource("CylinderShape3D_3f0vp")
+
+[node name="EfeitoExplosao" type="GPUParticles3D" parent="."]
+visibility_range_fade_mode = 1
+emitting = false
+amount = 100
+amount_ratio = 0.5
+lifetime = 2.0
+one_shot = true
+explosiveness = 1.0
+randomness = 0.5
+local_coords = true
+trail_lifetime = 8.05
+process_material = SubResource("ParticleProcessMaterial_nek4m")
+draw_pass_1 = SubResource("SphereMesh_g8sds")
